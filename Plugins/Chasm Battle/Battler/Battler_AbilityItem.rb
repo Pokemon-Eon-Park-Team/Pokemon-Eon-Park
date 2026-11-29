@@ -369,6 +369,11 @@ class PokeBattle_Battler
                 BattleHandlers.triggerOnBerryConsumedAbility(ability, self, item_to_use, ownitem, @battle)
             end
         end
+        if GameData::Item.get(item_to_use).is_herb?
+            eachActiveAbility do |ability|
+                BattleHandlers.triggerOnHerbConsumedAbility(ability, self, item_to_use, ownitem, @battle)
+            end
+        end
         if ownitem
             consumeItem(item_to_use)
             aiLearnsItem(item_to_use)

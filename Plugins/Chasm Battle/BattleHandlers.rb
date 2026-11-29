@@ -144,6 +144,7 @@ module BattleHandlers
     RunFromBattleItem                   = ItemHandlerHash.new # Smoke Ball
     # Consuming items
     OnBerryConsumedAbility              = AbilityHandlerHash.new
+    OnHerbConsumedAbility               = AbilityHandlerHash.new
     OnItemActivatedAbility              = AbilityHandlerHash.new   # Juggling (own item activated)
     OnAllyItemActivatedAbility          = AbilityHandlerHash.new   # Juggling (ally's item activated)
     # Other triggers
@@ -706,6 +707,11 @@ module BattleHandlers
 
     def self.triggerOnBerryConsumedAbility(ability, user, berry, ownitem, battle)
         ret = OnBerryConsumedAbility.trigger(ability, user, berry, ownitem, battle)
+        return !ret.nil? ? ret : false
+    end
+
+    def self.triggerOnHerbConsumedAbility(ability, user, herb, ownitem, battle)
+        ret = OnHerbConsumedAbility.trigger(ability, user, herb, ownitem, battle)
         return !ret.nil? ? ret : false
     end
 
