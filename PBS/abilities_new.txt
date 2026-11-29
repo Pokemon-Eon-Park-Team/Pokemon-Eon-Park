@@ -2392,6 +2392,10 @@ Flags = HailSynergy
 Name = Tangling Vines
 Description = When hit, the attacker's Speed is reduced, and this Pokémon's next attack against them is boosted by 30%.
 #-------------------------------
+[STEEP]
+Name = Steep
+Description = When this Pokémon consumes an Herb, it restores 33% of its max health.
+#-------------------------------
 [TEMPORALDISTORTION]
 Name = Temporal Distortion
 Description = Every three turns it gets to move twice.
